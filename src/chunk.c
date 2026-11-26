@@ -108,32 +108,35 @@ void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
 
 enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
     enum biome b = JUNK_BIOME_PLAINS;
-    float snow_z_height = 0.9f;
-    float plains_z_height = 0.75f;
-    int z = (int) (BIOME_BASE + (z_val / plains_z_height) * BIOME_MAX);
+    float mountain_min = 0.8f;
+    float snow_min = 0.7f;
+    int z = (int) (BIOME_BASE + (z_val) * BIOME_MAX);
     z = MIN(CHUNK_HEIGHT, z);
 
-    if (z_val > snow_z_height) {
+    if (z_val > mountain_min) {
         b = JUNK_BIOME_MOUNTAINS;
         for (int h = 0; h < z; h++) {
             enum BLOCK_ID blk = _chunk_mountains_gen(chunk, x, y, h);
             chunk->data.blocks[x][y][h] = blk;
         }
     }
-    else if (z_val > plains_z_height) {
+    else if (z_val > snow_min) {
         b = JUNK_BIOME_SNOW;
         for (int h = 0; h < z; h++) {
             enum BLOCK_ID blk = _chunk_snow_gen(chunk, x, y, h);
             chunk->data.blocks[x][y][h] = blk;
         }
     }
-    else   {
+    else {
         float heat = noise_heat(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH);
-        if (heat > 0.6f) {
+        if (heat > 0.5f) {
             b = JUNK_BIOME_DESERT;
             for (int h = 0; h < z; h++) {
                 enum BLOCK_ID blk = _chunk_desert_gen(chunk, x, y, h);
                 chunk->data.blocks[x][y][h] = blk;
+            }
+            for (int h = z; h <= SEA_LEVEL; h++) {
+                chunk->data.blocks[x][y][h] = BLOCK_SAND;
             }
         }
         else {
@@ -341,16 +344,13 @@ enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float 
         }
         return BLOCK_STONE;
     } 
-    else if (h <= (BIOME_BASE + BIOME_MAX) * 0.6) {
+    else {
         float p = (float) rand() / (float) RAND_MAX;
-        if (p < 0.3) {
+        if (p <= 0.5) {
             return BLOCK_STONE;
         } else {
             return BLOCK_SNOW;
         }
-    }
-    else {
-            return BLOCK_SNOW;
     }
 }
 
@@ -372,7 +372,12 @@ enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float h) {
         }
         return BLOCK_STONE;
     } else {
-        return BLOCK_SNOW;
+        float p = (float) rand() / (float) RAND_MAX;
+        if (p <= 0.5) {
+            return BLOCK_GRASS;
+        } else {
+            return BLOCK_SNOW;
+        }
     }
 }
 

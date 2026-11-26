@@ -26,7 +26,7 @@ void main() {
     vec4 point_color = lighting * final_texture;
 
     float distance_to_vertex = length(player_position - frag_pos);
-    float fog_scale = 0.01;
+    float fog_scale = 0.00001;
     float fog_intensity = pow(distance_to_vertex * fog_scale, 8);
     float fog_amount = clamp(fog_intensity, 0.0f, 0.8f);
     vec3  fog_color = vec3(0.5,0.6,0.7);

@@ -22,7 +22,7 @@
 #define MIN(x, y) (x < y) ? x : y
 #define MAX(x, y) (x > y) ? x : y
 #define SQUARE(x) x*x
-#define MAX_WALK_VELOCITY 10
+#define MAX_WALK_VELOCITY 50
 #define MAX_JUMP_VELOCIY 10
 #define HOTBAR_SIZE 10
 // Note: Difference between friction and move scale will essentially give
@@ -31,9 +31,9 @@
 // it feels slippery like ice (because FRICTION determines how quickly velocity drops) 
 // so higher both, the snappier
 #define FRICTION 200
-#define MOVE_SCALE 210
+#define MOVE_SCALE 510
 #define JUMP_SCALE 50000
-#define GRAVITY -30.0f
+#define GRAVITY 0.0f
 #define BLOCK_RANGE 7
 
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))

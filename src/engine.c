@@ -268,7 +268,7 @@ void engine_update(struct engine* engine) {
                 // So the same chunk gets unloaded/loaded even before the chunk is "ready"
                 // This is fine in the current state because we do not render until we are
                 // fully generated (chunk->generated_structures == 1). But it is something to keep in mind
-                fprintf(stderr, "unloaded %d %d\n", chunk_coord[0], chunk_coord[1]);
+                // fprintf(stderr, "unloaded %d %d\n", chunk_coord[0], chunk_coord[1]);
                 chunk_unload(chunk);
                 // chunk_load(engine->world, chunk, chunk_coord);
                 chunk->data.dirty = 0;
