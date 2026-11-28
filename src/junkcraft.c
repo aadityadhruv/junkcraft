@@ -21,6 +21,7 @@ int main(int argc, char** argv) {
         pthread_create(&server_thread, NULL, (void*)server_start, &server);
         struct engine engine = { 0 };
         if (engine_init(&engine, local_ip, local_port) != 0) {
+            fprintf(stderr, "ERR could not start local engine\n");
             return -1;
         }
         input_init(&engine);
@@ -35,6 +36,7 @@ int main(int argc, char** argv) {
     }
     struct engine engine = { 0 };
     if (engine_init(&engine, argv[1], argv[2]) != 0) {
+            fprintf(stderr, "ERR could not start engine\n");
         return -1;
     }
     input_init(&engine);

@@ -96,6 +96,14 @@ float biome_base_sigmoid(float x) {
 float fade(float t) {
     return t * t * t * (t * (t * 6 - 15) + 10); 
 }
+float noise_erosion(float x, float y, float z, float freq) {
+    x = x / (WORLD_WIDTH * CHUNK_WIDTH);
+    y = y / (WORLD_LENGTH * CHUNK_LENGTH);
+    z = z / (CHUNK_HEIGHT);
+    float z_freq = CHUNK_HEIGHT / 10.0f;
+    float e = _noise_3d(freq * x, freq* y, z_freq * z);
+    return e*e*e*e*e;
+}
 float noise_variety(float x, float y, float freq) {
     float unit_diameter = 2 * M_PI;
     x = x / (WORLD_WIDTH * CHUNK_WIDTH);
@@ -160,6 +168,8 @@ float noise_terrain(float x, float y) {
     float hills_h = 0;
     for (int i = 0; i < num; i++) {
         float noise = _noise_4d(freq * cosf(angle_x)/unit_diameter, freq* sinf(angle_x)/unit_diameter, freq* cosf(angle_y)/unit_diameter, freq* sinf(angle_y)/unit_diameter);
+        float neg = (noise > 0.5) ? (1.0f - noise) : noise;
+        neg *= 2;
         div += amp;
         hills_h += (amp * (noise));
         freq *= 2;
@@ -176,15 +186,19 @@ float noise_terrain(float x, float y) {
     float mnt_h = 0;
     for (int i = 0; i < num; i++) {
         float noise = _noise_4d(freq * cosf(angle_x)/unit_diameter, freq* sinf(angle_x)/unit_diameter, freq* cosf(angle_y)/unit_diameter, freq* sinf(angle_y)/unit_diameter);
+        float neg = (noise > 0.5) ? (1.0f - noise) : noise;
+        neg *= 2;
         div += amp;
-        mnt_h += (amp * noise);
+        float base = (mnt_h == 0) ? 1.0f : mnt_h;
+        mnt_h += (amp * (neg) * base);
         freq *= 2;
         amp /= 2;
     }
     mnt_h /= div;
-    mnt_h = (mnt_h*mnt_h) * con_weight * 0.5;
+    mnt_h = (mnt_h*mnt_h*mnt_h*mnt_h*mnt_h) * con_weight * 0.4;
 
     float ret = h + hills_h + mnt_h;
+    if (ret >= 1.0f) fprintf(stderr, "BUG: Perlin terrain exceeded 1.0f, this should not happen%f\n", ret);
     return MIN(ret, 1.0f);
 
 }
