@@ -111,9 +111,9 @@ void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
 
 enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
     enum biome b = JUNK_BIOME_PLAINS;
-    float mountain_min = 0.7f;
-    float snow_min = 0.6f;
-    float high_plains_min = 0.5f;
+    float mountain_min = 0.6f;
+    float snow_min = 0.5f;
+    float high_plains_min = 0.4f;
     float plains_min = 0.25f;
     float beach_min = 0.15f;
     int z = (int) (BIOME_BASE + (z_val) * BIOME_MAX);

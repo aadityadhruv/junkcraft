@@ -93,6 +93,12 @@ float biome_base_sigmoid(float x) {
 }
 
 
+float noise_rigid(float n) {
+        float neg = (n > 0.5) ? (1.0f - n) : n;
+        neg *= 2;
+        return neg;
+}
+
 float fade(float t) {
     return t * t * t * (t * (t * 6 - 15) + 10); 
 }
@@ -168,15 +174,19 @@ float noise_terrain(float x, float y) {
     float hills_h = 0;
     for (int i = 0; i < num; i++) {
         float noise = _noise_4d(freq * cosf(angle_x)/unit_diameter, freq* sinf(angle_x)/unit_diameter, freq* cosf(angle_y)/unit_diameter, freq* sinf(angle_y)/unit_diameter);
-        float neg = (noise > 0.5) ? (1.0f - noise) : noise;
-        neg *= 2;
         div += amp;
-        hills_h += (amp * (noise));
+        // hills_h += (amp * (noise));
+        float neg = noise_rigid(noise);
+        if (hills_h == 0) {
+            hills_h = amp * neg;
+        } else {
+            hills_h = lerp(hills_h, amp * neg, noise_variety(x, y, 64));
+        }
         freq *= 2;
         amp /= 2;
     }
-    hills_h /= div;
-    hills_h = MAX(0.0f, con_weight * hills_h * hills_h);
+    // hills_h /= div;
+    hills_h = MAX(0.0f, con_weight * hills_h * hills_h * hills_h * hills_h);
     hills_h *= 0.3;
 
     //Layer 2: Mountains
@@ -186,10 +196,9 @@ float noise_terrain(float x, float y) {
     float mnt_h = 0;
     for (int i = 0; i < num; i++) {
         float noise = _noise_4d(freq * cosf(angle_x)/unit_diameter, freq* sinf(angle_x)/unit_diameter, freq* cosf(angle_y)/unit_diameter, freq* sinf(angle_y)/unit_diameter);
-        float neg = (noise > 0.5) ? (1.0f - noise) : noise;
-        neg *= 2;
         div += amp;
         float base = (mnt_h == 0) ? 1.0f : mnt_h;
+        float neg = noise_rigid(noise);
         mnt_h += (amp * (neg) * base);
         freq *= 2;
         amp /= 2;
