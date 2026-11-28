@@ -9,3 +9,4 @@ float noise_terrain(float x, float y);
 float noise_biome(float x, float y);
 float noise_heat(float x, float y);
 float noise_caves(float x, float y, float z);
+float noise_variety(float x, float y, float freq);

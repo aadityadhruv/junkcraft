@@ -96,6 +96,15 @@ float biome_base_sigmoid(float x) {
 float fade(float t) {
     return t * t * t * (t * (t * 6 - 15) + 10); 
 }
+float noise_variety(float x, float y, float freq) {
+    float unit_diameter = 2 * M_PI;
+    x = x / (WORLD_WIDTH * CHUNK_WIDTH);
+    y = y / (WORLD_LENGTH * CHUNK_LENGTH);
+    float angle_x =  unit_diameter * x;
+    float angle_y =  unit_diameter * y;
+    float e = _noise_4d(freq * cosf(angle_x)/unit_diameter, freq* sinf(angle_x)/unit_diameter, freq* cosf(angle_y)/unit_diameter, freq* sinf(angle_y)/unit_diameter);
+    return e;
+}
 float noise_heat(float x, float y) {
     float unit_diameter = 2 * M_PI;
     x = x / (WORLD_WIDTH * CHUNK_WIDTH);

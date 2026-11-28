@@ -20,8 +20,11 @@ extern enum biome chunk_biomes[WORLD_WIDTH][WORLD_LENGTH];
 extern int32_t seed;
 enum BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float z);
 enum BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float z);
+enum BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h);
+enum BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float z);
 enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float z);
 enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float h);
+enum BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h);
 
 enum BLOCK_ID chunk_ore_gen(int h) {
     // Graphite spawns below layer 20
@@ -108,8 +111,11 @@ void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
 
 enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
     enum biome b = JUNK_BIOME_PLAINS;
-    float mountain_min = 0.8f;
-    float snow_min = 0.7f;
+    float mountain_min = 0.7f;
+    float snow_min = 0.6f;
+    float high_plains_min = 0.5f;
+    float plains_min = 0.25f;
+    float beach_min = 0.15f;
     int z = (int) (BIOME_BASE + (z_val) * BIOME_MAX);
     z = MIN(CHUNK_HEIGHT, z);
 
@@ -127,7 +133,14 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
             chunk->data.blocks[x][y][h] = blk;
         }
     }
-    else {
+    else if (z_val > high_plains_min) {
+            b = JUNK_BIOME_HIGH_PLAINS;
+            for (int h = 0; h < z; h++) {
+                enum BLOCK_ID blk = _chunk_high_plains_gen(chunk, x, y, h);
+                chunk->data.blocks[x][y][h] = blk;
+            }
+    }
+    else if (z_val > plains_min) {
         float heat = noise_heat(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH);
         if (heat > 0.5f) {
             b = JUNK_BIOME_DESERT;
@@ -149,6 +162,26 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
                 chunk->data.blocks[x][y][h] = BLOCK_WATER;
             }
         }
+    }
+    else if (z_val > beach_min) {
+            b = JUNK_BIOME_BEACH;
+            for (int h = 0; h < z; h++) {
+                enum BLOCK_ID blk = _chunk_beach_gen(chunk, x, y, h);
+                chunk->data.blocks[x][y][h] = blk;
+            }
+            for (int h = z; h <= SEA_LEVEL; h++) {
+                chunk->data.blocks[x][y][h] = BLOCK_WATER;
+            }
+    }
+    else {
+            b = JUNK_BIOME_OCEAN;
+            for (int h = 0; h < z; h++) {
+                enum BLOCK_ID blk = _chunk_ocean_gen(chunk, x, y, h);
+                chunk->data.blocks[x][y][h] = blk;
+            }
+            for (int h = z; h <= SEA_LEVEL; h++) {
+                chunk->data.blocks[x][y][h] = BLOCK_WATER;
+            }
     }
 
     return b;
@@ -345,8 +378,8 @@ enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float 
         return BLOCK_STONE;
     } 
     else {
-        float p = (float) rand() / (float) RAND_MAX;
-        if (p <= 0.5) {
+        float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
+        if (p <= 0.3) {
             return BLOCK_STONE;
         } else {
             return BLOCK_SNOW;
@@ -372,15 +405,71 @@ enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float h) {
         }
         return BLOCK_STONE;
     } else {
-        float p = (float) rand() / (float) RAND_MAX;
-        if (p <= 0.5) {
+        float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
+        if (p <= 0.2) {
             return BLOCK_GRASS;
-        } else {
+        } 
+        else if (p <= 0.4) {
+            return BLOCK_STONE;
+        }
+        else {
             return BLOCK_SNOW;
         }
     }
 }
 
+/**
+ * Basic ocean chunk generation
+ *
+ */
+enum BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h) {
+    float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
+    if (h <= UNDERGROUND_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_ROCK;
+    }
+    else if (h <= CAVERN_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_STONE;
+    } else {
+        float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 16);
+        if (p <= 0.3) {
+            return BLOCK_SAND;
+        } else {
+            return BLOCK_STONE;
+        }
+    }
+}
+/**
+ * Basic beach chunk generation
+ *
+ */
+enum BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float h) {
+    float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
+    if (h <= UNDERGROUND_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_ROCK;
+    }
+    else if (h <= CAVERN_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_STONE;
+    } else {
+        float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
+        if (p <= 0.9) {
+            return BLOCK_SAND;
+        } else {
+            return BLOCK_STONE;
+        }
+    }
+}
 /**
  * Basic Desert chunk generation
  *
@@ -400,6 +489,31 @@ enum BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float h) 
         return BLOCK_STONE;
     } else {
         return BLOCK_SAND;
+    }
+}/**
+ * Basic Desert chunk generation
+ *
+ */
+enum BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h) {
+    float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
+    if (h <= UNDERGROUND_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_ROCK;
+    }
+    else if (h <= CAVERN_LAYER) {
+        if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
+            return BLOCK_NONE;
+        }
+        return BLOCK_STONE;
+    } else {
+        float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 64);
+        if (p <= 0.6) {
+            return BLOCK_GRASS;
+        } else {
+            return BLOCK_SNOW;
+        }
     }
 }
 /**
