@@ -23,6 +23,7 @@
 pthread_t input_thread;
 
 
+extern struct block_config block_config;
 struct thread_data {
     struct server* server;
     struct client* client;
@@ -47,7 +48,6 @@ int server_stop(struct server *server) {
 
 
 int server_init(struct server *server, char* ip, char* port) {
-    block_metadata_init();
     item_metadata_init();
     world_init(0, &server->world);
     for (int i = -CHUNK_DISTANCE; i <= CHUNK_DISTANCE; i++) {

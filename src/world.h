@@ -32,7 +32,7 @@ void world_get_chunk_real_coord(struct world* world, int coord[2], int out[2]);
  * @param block value to store resultant value in. if NULL, won't store value
  * @return 0 if there is a block, 1 if there is no block
  */
-int world_chunk_block_get(struct world* world, vec3 pos, enum BLOCK_ID* block);
+int world_chunk_block_get(struct world* world, vec3 pos, BLOCK_ID* block);
 
 /**
  * Delete a block in a chunk from world coordinates. This wraps chunk_block_delete 
@@ -48,7 +48,7 @@ int world_chunk_block_delete(struct world* world, vec3 pos);
  * @param block_id type of block to place
  * @return 0 if block was placed, 1 if not
  */
-int world_chunk_block_place(struct world* world, vec3 pos, enum BLOCK_ID block_id);
+int world_chunk_block_place(struct world* world, vec3 pos, BLOCK_ID block_id);
 /**
  * Equivalent to world_get_chunk, but if the chunk doesn't exit, DON'T generate it, set chunk to NULL
  * TODO: Refactor this, combine with world_get_chunk, this repeated code is disgusting

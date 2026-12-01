@@ -8,6 +8,7 @@
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
 
 
+extern struct block_config block_config;
 struct item_metadata item_metadata[ITEM_ID_COUNT];
 struct item_graphics item_graphics;
 void item_metadata_init() {
@@ -79,25 +80,25 @@ void item_draw(enum ITEM_ID id) {
     glBindVertexArray(0);
 }
 
-enum BLOCK_ID item_item_to_block(enum ITEM_ID id) {
+BLOCK_ID item_item_to_block(enum ITEM_ID id) {
     switch (id) {
         case ITEM_BLOCK_GRASS:
-            return BLOCK_GRASS;
+            return block_config.BLOCK_GRASS;
         case ITEM_BLOCK_STONE:
-            return BLOCK_STONE;
+            return block_config.BLOCK_STONE;
         case ITEM_BLOCK_ROCK:
-            return BLOCK_ROCK;
+            return block_config.BLOCK_ROCK;
         case ITEM_BLOCK_SAND:
-            return BLOCK_SAND;
+            return block_config.BLOCK_SAND;
         case ITEM_BLOCK_SNOW:
-            return BLOCK_SNOW;
+            return block_config.BLOCK_SNOW;
         case ITEM_BLOCK_WOOD:
-            return BLOCK_WOOD;
+            return block_config.BLOCK_WOOD;
         case ITEM_BLOCK_LEAF:
-            return BLOCK_LEAF;
+            return block_config.BLOCK_LEAF;
         case ITEM_BLOCK_WATER:
-            return BLOCK_WATER;
+            return block_config.BLOCK_WATER;
         default:
-            return BLOCK_ID_COUNT;
+            return block_config.BLOCK_NONE;
     }
 }

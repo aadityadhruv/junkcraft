@@ -4,9 +4,11 @@
 #include <time.h>
 #include "server.h"
 
+extern struct block_config block_config;
 
 int main(int argc, char** argv) {
     // Start local server
+    block_load_config("config/blocks.json", &block_config);
     if (argc == 1) {
         struct server server;
         char* local_ip = "127.0.0.1";

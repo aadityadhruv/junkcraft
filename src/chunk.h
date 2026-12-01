@@ -49,7 +49,7 @@ struct world;
  *
  */
 struct chunk_data {
-    enum BLOCK_ID blocks[CHUNK_WIDTH][CHUNK_LENGTH][CHUNK_HEIGHT];
+    BLOCK_ID blocks[CHUNK_WIDTH][CHUNK_LENGTH][CHUNK_HEIGHT];
     enum biome biome;
     vec2 coord;
     int8_t generated_structures;
@@ -105,6 +105,7 @@ int chunk_structure_gen(struct world* world, struct chunk* chunk);
  * used to translate the blocks that constitute the chunk
  *
  * The chunk will allocate a VAO/VBO/EBO buffer to render the chunk mesh. This GPU data is usually not updated in the loop, unless a chunk_update is called
+ * @param block_config the config that defines how blocks are rendered
  * @param The world where this chunk belongs. It is a useful object to have, especially for face culling
  * @param chunk Chunk to load
  * @param coord coordinates in world space
@@ -138,7 +139,7 @@ void chunk_draw(struct chunk* chunk, struct shader* shader, struct texture* text
  * @param block value to store resultant value in. if NULL, won't store value
  * @return 0 if there is a block, 1 if there is no block
  */
-int chunk_block_get(struct chunk* chunk, vec3 pos, enum BLOCK_ID* block);
+int chunk_block_get(struct chunk* chunk, vec3 pos, BLOCK_ID* block);
 /**
  * Create the vertex order to draw a face for the nth vertex combination
  * @param face_order - Base face order
@@ -151,7 +152,7 @@ int* chunk_face_order_add(int* face_order, int size, int idx);
  * Set the correct texture coordinates for a block
  *
  */
-void chunk_block_face_vertex_set(float* face, enum block_face face_side, enum BLOCK_ID block);
+void chunk_block_face_vertex_set(float* face, enum block_face face_side, BLOCK_ID block);
 /**
  * Delete a block in the chunk at pos if it exists
  * @param chunk Target chunk
@@ -167,4 +168,4 @@ int chunk_block_delete(struct chunk* chunk, vec3 pos);
  * @param block_id type of block to place
  * @return 0 if a block was deleted, 1 if not
  */
-int chunk_block_place(struct chunk* chunk, vec3 pos, enum BLOCK_ID block_id);
+int chunk_block_place(struct chunk* chunk, vec3 pos, BLOCK_ID block_id);

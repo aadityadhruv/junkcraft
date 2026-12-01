@@ -8,23 +8,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-char* textures[] = {
-    "textures/001_grass.png",
-    "textures/002_stone.png",
-    "textures/003_rock.png",
-    "textures/004_sand.png",
-    "textures/005_snow.png",
-    "textures/006_wood.png",
-    "textures/007_leaf.png",
-    "textures/008_aluminium_ore.png",
-    "textures/009_coal_ore.png",
-    "textures/010_iron_ore.png",
-    "textures/011_copper_ore.png",
-    "textures/012_gold_ore.png",
-    "textures/013_diamond_ore.png",
-    "textures/014_graphite.png",
-    "textures/015_water.png",
-};
+
+
+extern struct block_config block_config;
+
 char* items[] = {
     "items/001_grass_item.png",
     "items/002_stone_item.png",
@@ -67,17 +54,16 @@ void texture_load(struct texture* texture) {
     int atlas_width = 192;
     int total_buffer_size = 0;
     vec2 atlas_size = { atlas_width,  0 };
-    int textures_len = sizeof(textures)/sizeof(char*);
-    for (int i = 0; i < textures_len; i++) {
+    for (int i = 0; i < block_config.block_count; i++) {
         int width, height, nr_channels;
-        unsigned char *data = stbi_load(textures[i], &width, &height, &nr_channels, 0);
+        unsigned char *data = stbi_load(block_config.data[i].path, &width, &height, &nr_channels, 0);
         int data_size = width * height * nr_channels;
         texture_data = realloc(texture_data, total_buffer_size + data_size);
         memcpy(texture_data + total_buffer_size, data, data_size);
         atlas_size[1] += height;
         total_buffer_size += data_size;
         stbi_image_free(data);
-    fprintf(stderr, "Texture load %s\n", textures[i]);
+    fprintf(stderr, "Texture load %s\n", block_config.data[i].path);
     }
     create_texture(&texture->_tbo, texture_data, atlas_size);
     fprintf(stderr, "Loaded all textures\n");

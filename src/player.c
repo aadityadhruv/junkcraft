@@ -22,7 +22,7 @@
 #define MIN(x, y) (x < y) ? x : y
 #define MAX(x, y) (x > y) ? x : y
 #define SQUARE(x) x*x
-#define MAX_WALK_VELOCITY 50
+#define MAX_WALK_VELOCITY 10
 #define MAX_JUMP_VELOCIY 10
 #define HOTBAR_SIZE 10
 // Note: Difference between friction and move scale will essentially give
@@ -31,14 +31,14 @@
 // it feels slippery like ice (because FRICTION determines how quickly velocity drops) 
 // so higher both, the snappier
 #define FRICTION 200
-#define MOVE_SCALE 510
+#define MOVE_SCALE 210
 #define JUMP_SCALE 50000
-#define GRAVITY 0.0f
+#define GRAVITY -30.0f
 #define BLOCK_RANGE 7
 
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
 
-extern struct block_metadata block_metadata[BLOCK_ID_COUNT];
+extern struct block_config block_config;
 extern struct item_metadata item_metadata[ITEM_ID_COUNT];
 int player_can_move_x(struct player_data* player, struct world* world, float mov);
 int player_can_move_y(struct player_data* player, struct world* world, float mov);
@@ -156,10 +156,10 @@ int player_can_move_x(struct player_data* player, struct world* world, float mov
     vec3 pc3 = { lifted_pos[0] + w, lifted_pos[1], lifted_pos[2] + l };
     vec3 pc4 = { lifted_pos[0] + w, lifted_pos[1] + h, lifted_pos[2] + l };
     // Check if block on X-axis
-    enum BLOCK_ID blk1 = BLOCK_NONE;
-    enum BLOCK_ID blk2 = BLOCK_NONE;
-    enum BLOCK_ID blk3 = BLOCK_NONE;
-    enum BLOCK_ID blk4 = BLOCK_NONE;
+    BLOCK_ID blk1 = block_config.BLOCK_NONE;
+    BLOCK_ID blk2 = block_config.BLOCK_NONE;
+    BLOCK_ID blk3 = block_config.BLOCK_NONE;
+    BLOCK_ID blk4 = block_config.BLOCK_NONE;
     if (
             world_chunk_block_get(world, pc1, &blk1) &&
             world_chunk_block_get(world, pc2, &blk2) &&
@@ -169,10 +169,10 @@ int player_can_move_x(struct player_data* player, struct world* world, float mov
         return 1;
     } else {
         // None of the blocks we are coliding with are solid
-        if ((blk1 == BLOCK_NONE || !block_metadata[blk1].solid) && 
-            (blk2 == BLOCK_NONE || !block_metadata[blk2].solid) &&
-            (blk3 == BLOCK_NONE || !block_metadata[blk3].solid) &&
-            (blk4 == BLOCK_NONE || !block_metadata[blk4].solid)) {
+        if ((blk1 == block_config.BLOCK_NONE || !block_config.data[blk1].solid) && 
+            (blk2 == block_config.BLOCK_NONE || !block_config.data[blk2].solid) &&
+            (blk3 == block_config.BLOCK_NONE || !block_config.data[blk3].solid) &&
+            (blk4 == block_config.BLOCK_NONE || !block_config.data[blk4].solid)) {
             return 1;
         }
         return 0;
@@ -196,10 +196,10 @@ int player_can_move_y(struct player_data* player, struct world* world, float mov
     vec3 pc3 = { lifted_pos[0], lifted_pos[1] + h, lifted_pos[2] + l };
     vec3 pc4 = { lifted_pos[0] + w, lifted_pos[1] + h, lifted_pos[2] + l };
     // Check if block on Y-axis
-    enum BLOCK_ID blk1 = BLOCK_NONE;
-    enum BLOCK_ID blk2 = BLOCK_NONE;
-    enum BLOCK_ID blk3 = BLOCK_NONE;
-    enum BLOCK_ID blk4 = BLOCK_NONE;
+    BLOCK_ID blk1 = block_config.BLOCK_NONE;
+    BLOCK_ID blk2 = block_config.BLOCK_NONE;
+    BLOCK_ID blk3 = block_config.BLOCK_NONE;
+    BLOCK_ID blk4 = block_config.BLOCK_NONE;
     if (
             world_chunk_block_get(world, pc1, &blk1) &&
             world_chunk_block_get(world, pc2, &blk2) &&
@@ -209,10 +209,10 @@ int player_can_move_y(struct player_data* player, struct world* world, float mov
         return 1;
     } else {
         // None of the blocks we are coliding with are solid
-        if ((blk1 == BLOCK_NONE || !block_metadata[blk1].solid) && 
-            (blk2 == BLOCK_NONE || !block_metadata[blk2].solid) &&
-            (blk3 == BLOCK_NONE || !block_metadata[blk3].solid) &&
-            (blk4 == BLOCK_NONE || !block_metadata[blk4].solid)) {
+        if ((blk1 == block_config.BLOCK_NONE || !block_config.data[blk1].solid) && 
+            (blk2 == block_config.BLOCK_NONE || !block_config.data[blk2].solid) &&
+            (blk3 == block_config.BLOCK_NONE || !block_config.data[blk3].solid) &&
+            (blk4 == block_config.BLOCK_NONE || !block_config.data[blk4].solid)) {
             return 1;
         }
         return 0;
@@ -236,10 +236,10 @@ int player_can_move_z(struct player_data* player, struct world* world, float mov
     vec3 pc3 = { lifted_pos[0], lifted_pos[1] + h, lifted_pos[2] + l };
     vec3 pc4 = { lifted_pos[0] + w, lifted_pos[1] + h, lifted_pos[2] + l };
     // Check if block on Z-axis
-    enum BLOCK_ID blk1 = BLOCK_NONE;
-    enum BLOCK_ID blk2 = BLOCK_NONE;
-    enum BLOCK_ID blk3 = BLOCK_NONE;
-    enum BLOCK_ID blk4 = BLOCK_NONE;
+    BLOCK_ID blk1 = block_config.BLOCK_NONE;
+    BLOCK_ID blk2 = block_config.BLOCK_NONE;
+    BLOCK_ID blk3 = block_config.BLOCK_NONE;
+    BLOCK_ID blk4 = block_config.BLOCK_NONE;
     if (
             world_chunk_block_get(world, pc1, &blk1) &&
             world_chunk_block_get(world, pc2, &blk2) &&
@@ -249,10 +249,10 @@ int player_can_move_z(struct player_data* player, struct world* world, float mov
         return 1;
     } else {
         // None of the blocks we are coliding with are solid
-        if ((blk1 == BLOCK_NONE || !block_metadata[blk1].solid) && 
-            (blk2 == BLOCK_NONE || !block_metadata[blk2].solid) &&
-            (blk3 == BLOCK_NONE || !block_metadata[blk3].solid) &&
-            (blk4 == BLOCK_NONE || !block_metadata[blk4].solid)) {
+        if ((blk1 == block_config.BLOCK_NONE || !block_config.data[blk1].solid) && 
+            (blk2 == block_config.BLOCK_NONE || !block_config.data[blk2].solid) &&
+            (blk3 == block_config.BLOCK_NONE || !block_config.data[blk3].solid) &&
+            (blk4 == block_config.BLOCK_NONE || !block_config.data[blk4].solid)) {
             return 1;
         }
         return 0;
@@ -444,9 +444,9 @@ void player_draw(struct player* player, struct world* world, struct shader* shad
             break;
         }
         // is_block == 0 if there is block
-        enum BLOCK_ID blk = BLOCK_NONE;
+        BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_metadata[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].solid) {
             found = 1;
             break;
         }
@@ -756,9 +756,9 @@ int player_block_delete(struct player_data* player, struct world* world) {
             break;
         }
         // is_block == 0 if there is block
-        enum BLOCK_ID blk = BLOCK_NONE;
+        BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_metadata[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].solid) {
             found = 1;
             break;
         }
@@ -780,12 +780,12 @@ int player_block_delete(struct player_data* player, struct world* world) {
 
 void player_use(struct player_data* player, struct world* world) {
     enum ITEM_ID item = player->items[player->curr];
-    enum BLOCK_ID blk_id = item_item_to_block(item);
-    fprintf(stderr, "using %d\n", blk_id);
-    if (blk_id == BLOCK_ID_COUNT) return;
+    BLOCK_ID blk_id = item_item_to_block(item);
+    fprintf(stderr, "using %s\n", block_config.data[blk_id].name);
+    if (blk_id == block_config.BLOCK_NONE) return;
     player_block_place(player, world, blk_id);
 }
-int player_block_place(struct player_data* player, struct world* world, enum BLOCK_ID blk_id) {
+int player_block_place(struct player_data* player, struct world* world, BLOCK_ID blk_id) {
     if (blk_id == -1) return 1;
     vec3 step = { 0 };
     glm_normalize_to(player->direction, step);
@@ -804,9 +804,9 @@ int player_block_place(struct player_data* player, struct world* world, enum BLO
             break;
         }
         // is_block == 0 if there is block
-        enum BLOCK_ID blk = BLOCK_NONE;
+        BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_metadata[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].solid) {
             found = 1;
             break;
         }

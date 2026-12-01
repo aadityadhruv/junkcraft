@@ -204,7 +204,7 @@ void world_get_chunk_real_coord(struct world* world, int coord[2], int out[2]) {
     out[1] = y;
 }
 
-int world_chunk_block_get(struct world* world, vec3 pos, enum BLOCK_ID* block) {
+int world_chunk_block_get(struct world* world, vec3 pos, BLOCK_ID* block) {
     int x = floorf(pos[0]);
     //Note: OpenGL FLIP
     int y = floorf(-pos[2]);
@@ -234,7 +234,7 @@ int world_chunk_block_delete(struct world* world, vec3 pos) {
     vec3 new_pos = { x, y, z };
     return chunk_block_delete(c, new_pos);
 }
-int world_chunk_block_place(struct world* world, vec3 pos, enum BLOCK_ID block_id) {
+int world_chunk_block_place(struct world* world, vec3 pos, BLOCK_ID block_id) {
     int x = pos[0];
     int y = pos[1];
     int z = pos[2];

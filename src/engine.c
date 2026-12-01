@@ -71,7 +71,6 @@ int engine_init(struct engine *engine, char* ip, char* port) {
     texture_load(engine->texture);
     texture_init(&engine->item_texture);
     texture_load_items(engine->item_texture);
-    block_metadata_init();
     item_metadata_init();
     item_load();
 

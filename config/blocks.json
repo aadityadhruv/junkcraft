@@ -1,0 +1,709 @@
+{
+    "blocks": [
+        {
+            "id": "block_grass",
+            "name": "Grass Block",
+            "path": "textures/001_grass.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_stone",
+            "name": "Stone Block",
+            "path": "textures/002_stone.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_rock",
+            "name": "Rock Block",
+            "path": "textures/003_rock.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_sand",
+            "name": "Sand Block",
+            "path": "textures/004_sand.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_snow",
+            "name": "Snow Block",
+            "path": "textures/005_snow.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_wood",
+            "name": "Wood Block",
+            "path": "textures/006_wood.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_leaf",
+            "name": "Leaf Block",
+            "path": "textures/007_leaf.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_aluminium_ore",
+            "name": "Aluminium Ore Block",
+            "path": "textures/008_aluminium_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_coal_ore",
+            "name": "Coal Ore Block",
+            "path": "textures/009_coal_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_iron_ore",
+            "name": "Iron Ore Block",
+            "path": "textures/010_iron_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_copper_ore",
+            "name": "Copper Ore Block",
+            "path": "textures/011_copper_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_gold_ore",
+            "name": "Gold Ore Block",
+            "path": "textures/012_gold_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_diamond_ore",
+            "name": "Diamond Ore Block",
+            "path": "textures/013_diamond_ore.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_graphite",
+            "name": "Graphite Block",
+            "path": "textures/014_graphite.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "block_water",
+            "name": "Water Block",
+            "path": "textures/015_water.png",
+            "solid": false,
+            "opaque": false,
+            "data": {
+                "texture": {
+                    "front": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    },
+                    "back": {
+                        "coord": [
+                            [1, 0, 1],
+                            [0, 0, 1]
+                        ]
+                    },
+                    "left": {
+                        "coord": [
+                            [0, 0, 1],
+                            [0, 1, 0]
+                        ]
+                    },
+                    "right": {
+                        "coord": [
+                            [1, 0, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "top": {
+                        "coord": [
+                            [0, 1, 0],
+                            [1, 1, 1]
+                        ]
+                    },
+                    "bottom": {
+                        "coord": [
+                            [0, 0, 0],
+                            [1, 1, 0]
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -15,47 +15,47 @@
 #define MAX(x, y) (x > y) ? x : y
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
 
-extern struct block_metadata block_metadata[BLOCK_ID_COUNT];
+extern struct block_config block_config;
 extern enum biome chunk_biomes[WORLD_WIDTH][WORLD_LENGTH];
 extern int32_t seed;
-enum BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float z, float max_z);
-enum BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float z, float max_z);
-enum BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h, float max_z);
-enum BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float z, float max_z);
-enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float z, float max_z);
-enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float h, float max_z);
-enum BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z);
+BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float z, float max_z);
+BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float z, float max_z);
+BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h, float max_z);
+BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float z, float max_z);
+BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float z, float max_z);
+BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float h, float max_z);
+BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z);
 
-enum BLOCK_ID chunk_ore_gen(int h) {
+BLOCK_ID chunk_ore_gen(int h) {
     // Graphite spawns below layer 20
     if (h < 20) {
-        return (CC_SPAWN >= ((rand() % 1000))) ? BLOCK_GRAPHITE : BLOCK_ROCK;
+        return (CC_SPAWN >= ((rand() % 1000))) ? block_config.BLOCK_GRAPHITE : block_config.BLOCK_ROCK;
     }
     if (h < 30) {
         if(C_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_DIAMOND_ORE;
+            return block_config.BLOCK_DIAMOND_ORE;
         }
         else if (AU_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_COPPER_ORE;
+            return block_config.BLOCK_COPPER_ORE;
         }
     }
     if (h < 50) {
         if(FE_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_IRON_ORE;
+            return block_config.BLOCK_IRON_ORE;
         }
         else if (CU_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_COPPER_ORE;
+            return block_config.BLOCK_COPPER_ORE;
         }
     }
     if (h < 60) {
         if(COAL_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_COAL_ORE;
+            return block_config.BLOCK_COAL_ORE;
         }
         else if (AL_SPAWN >= ((rand() % 1000))) {
-            return BLOCK_ALUMINIUM_ORE;
+            return block_config.BLOCK_ALUMINIUM_ORE;
         }
     }
-    return BLOCK_STONE;
+    return block_config.BLOCK_STONE;
 }
 
 void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
@@ -66,46 +66,46 @@ void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
                 int z = 0;
                 for (int i = 0; i < CHUNK_HEIGHT; i++) {
                     // Don't spawn trees underground, and only on empty blocks
-                    if ( i > CAVERN_LAYER && chunk->data.blocks[x][y][i] == BLOCK_NONE) break;
+                    if ( i > CAVERN_LAYER && chunk->data.blocks[x][y][i] == block_config.BLOCK_NONE) break;
                         z+=1;
                 }
                 // Terminate early, we don't want to create trees on non-grass blocks
-                if (chunk->data.blocks[x][y][z - 1] != BLOCK_GRASS) {
+                if (chunk->data.blocks[x][y][z - 1] != block_config.BLOCK_GRASS) {
                     return;
                 }
                 int max_height = MIN(CHUNK_HEIGHT, z + 4);
                 for (int h = z; h < max_height; h++) {
-                    chunk->data.blocks[x][y][h] = BLOCK_WOOD;
+                    chunk->data.blocks[x][y][h] = block_config.BLOCK_WOOD;
                 }
                 for (int i = -2; i <= 2; i++) {
                     for (int j = -2; j <= 2; j++) {
                         vec3 pos1 = { x + i, y + j, max_height - 2};
                         glm_vec3_add(pos1, world_chunk_coords, pos1);
-                        world_chunk_block_place(world, pos1, BLOCK_LEAF);
+                        world_chunk_block_place(world, pos1, block_config.BLOCK_LEAF);
                     }
                 }
                 for (int i = -1; i <= 1; i++) {
                     for (int j = -1; j <= 1; j++) {
                         vec3 pos1 = { x + i, y + j, max_height - 1};
                         glm_vec3_add(pos1, world_chunk_coords, pos1);
-                        world_chunk_block_place(world, pos1, BLOCK_LEAF);
+                        world_chunk_block_place(world, pos1, block_config.BLOCK_LEAF);
                     }
                 }
                 vec3 pos0 = { x, y, max_height };
                 glm_vec3_add(pos0, world_chunk_coords, pos0);
-                world_chunk_block_place(world, pos0, BLOCK_LEAF);
+                world_chunk_block_place(world, pos0, block_config.BLOCK_LEAF);
                 vec3 pos1 = { x, y + 1, max_height };
                 glm_vec3_add(pos1, world_chunk_coords, pos1);
-                world_chunk_block_place(world, pos1, BLOCK_LEAF);
+                world_chunk_block_place(world, pos1, block_config.BLOCK_LEAF);
                 vec3 pos2 = { x + 1, y, max_height };
                 glm_vec3_add(pos2, world_chunk_coords, pos2);
-                world_chunk_block_place(world, pos2, BLOCK_LEAF);
+                world_chunk_block_place(world, pos2, block_config.BLOCK_LEAF);
                 vec3 pos3 = { x - 1, y, max_height };
                 glm_vec3_add(pos3, world_chunk_coords, pos3);
-                world_chunk_block_place(world, pos3, BLOCK_LEAF);
+                world_chunk_block_place(world, pos3, block_config.BLOCK_LEAF);
                 vec3 pos4 = { x, y - 1, max_height };
                 glm_vec3_add(pos4, world_chunk_coords, pos4);
-                world_chunk_block_place(world,  pos4, BLOCK_LEAF);
+                world_chunk_block_place(world,  pos4, block_config.BLOCK_LEAF);
             }
 }
 
@@ -122,21 +122,21 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
     if (z_val > mountain_min) {
         b = JUNK_BIOME_MOUNTAINS;
         for (int h = 0; h < z; h++) {
-            enum BLOCK_ID blk = _chunk_mountains_gen(chunk, x, y, h, z);
+            BLOCK_ID blk = _chunk_mountains_gen(chunk, x, y, h, z);
             chunk->data.blocks[x][y][h] = blk;
         }
     }
     else if (z_val > snow_min) {
         b = JUNK_BIOME_SNOW;
         for (int h = 0; h < z; h++) {
-            enum BLOCK_ID blk = _chunk_snow_gen(chunk, x, y, h, z);
+            BLOCK_ID blk = _chunk_snow_gen(chunk, x, y, h, z);
             chunk->data.blocks[x][y][h] = blk;
         }
     }
     else if (z_val > high_plains_min) {
             b = JUNK_BIOME_HIGH_PLAINS;
             for (int h = 0; h < z; h++) {
-                enum BLOCK_ID blk = _chunk_high_plains_gen(chunk, x, y, h, z);
+                BLOCK_ID blk = _chunk_high_plains_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
     }
@@ -145,42 +145,42 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
         if (heat > 0.5f) {
             b = JUNK_BIOME_DESERT;
             for (int h = 0; h < z; h++) {
-                enum BLOCK_ID blk = _chunk_desert_gen(chunk, x, y, h, z);
+                BLOCK_ID blk = _chunk_desert_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
             for (int h = z; h <= SEA_LEVEL; h++) {
-                chunk->data.blocks[x][y][h] = BLOCK_SAND;
+                chunk->data.blocks[x][y][h] = block_config.BLOCK_SAND;
             }
         }
         else {
             b = JUNK_BIOME_PLAINS;
             for (int h = 0; h < z; h++) {
-                enum BLOCK_ID blk = _chunk_plains_gen(chunk, x, y, h, z);
+                BLOCK_ID blk = _chunk_plains_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
             for (int h = z; h <= SEA_LEVEL; h++) {
-                chunk->data.blocks[x][y][h] = BLOCK_WATER;
+                chunk->data.blocks[x][y][h] = block_config.BLOCK_WATER;
             }
         }
     }
     else if (z_val > beach_min) {
             b = JUNK_BIOME_BEACH;
             for (int h = 0; h < z; h++) {
-                enum BLOCK_ID blk = _chunk_beach_gen(chunk, x, y, h, z);
+                BLOCK_ID blk = _chunk_beach_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
             for (int h = z; h <= SEA_LEVEL; h++) {
-                chunk->data.blocks[x][y][h] = BLOCK_WATER;
+                chunk->data.blocks[x][y][h] = block_config.BLOCK_WATER;
             }
     }
     else {
             b = JUNK_BIOME_OCEAN;
             for (int h = 0; h < z; h++) {
-                enum BLOCK_ID blk = _chunk_ocean_gen(chunk, x, y, h, z);
+                BLOCK_ID blk = _chunk_ocean_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
             for (int h = z; h <= SEA_LEVEL; h++) {
-                chunk->data.blocks[x][y][h] = BLOCK_WATER;
+                chunk->data.blocks[x][y][h] = block_config.BLOCK_WATER;
             }
     }
 
@@ -194,7 +194,7 @@ int chunk_terrain_gen(struct world* world, vec2 coord, struct chunk **c) {
     for (int i = 0; i < CHUNK_WIDTH; i++) {
         for (int j = 0; j < CHUNK_LENGTH; j++) {
             for (int k = 0; k < CHUNK_HEIGHT; k++) {
-                chunk->data.blocks[i][j][k] = BLOCK_NONE;
+                chunk->data.blocks[i][j][k] = block_config.BLOCK_NONE;
             }
         }
     }
@@ -261,7 +261,7 @@ int chunk_structure_gen(struct world* world, struct chunk* chunk) {
  * @param block at coordinates, NULL if nothing. Can pass NULL to do nothing
  * @return 1 if there is a block at coordinates coord, 0 otherwise
  */
-int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 coord, enum BLOCK_ID *blk) {
+int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 coord, BLOCK_ID *blk) {
     int x = coord[0];
     int y = coord[1];
     int z = coord[2];
@@ -282,7 +282,7 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
         // This means that sometimes because of order of evaluation a chunk might think it's neighbor
         // isn't loaded even though it will be
         if (left_chunk == NULL) {
-            if (blk != NULL) *blk = BLOCK_NONE;
+            if (blk != NULL) *blk = block_config.BLOCK_NONE;
             return 0;
         }
         // Otherwise we check if the neighbor block exists
@@ -298,7 +298,7 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
         world_get_chunk_no_gen(world, neighbor, &right_chunk);
         // If unloaded, we don't care, it's not being rendered, so mark as no neighbor
         if (right_chunk == NULL) {
-            if (blk != NULL) *blk = BLOCK_NONE;
+            if (blk != NULL) *blk = block_config.BLOCK_NONE;
             return 0;
         }
         // Otherwise we check if the neighbor block exists
@@ -314,7 +314,7 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
         world_get_chunk_no_gen(world, neighbor, &bottom_chunk);
         // If unloaded, we don't care, it's not being rendered, so mark as no neighbor
         if (bottom_chunk == NULL) {
-            if (blk != NULL) *blk = BLOCK_NONE;
+            if (blk != NULL) *blk = block_config.BLOCK_NONE;
             return 0;
         }
         // Otherwise we check if the neighbor block exists
@@ -330,7 +330,7 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
         world_get_chunk_no_gen(world, neighbor, &top_chunk);
         // If unloaded, we don't care, it's not being rendered, so mark as no neighbor
         if (top_chunk == NULL) {
-            if (blk != NULL) *blk = BLOCK_NONE;
+            if (blk != NULL) *blk = block_config.BLOCK_NONE;
             return 0;
         }
         // Otherwise we check if the neighbor block exists
@@ -338,22 +338,22 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
         return _chunk_check_neighbor_block(world, top_chunk, left_neighbor_block, blk);
     }
     if (x < 0 || y < 0 || z < 0) {
-        if (blk != NULL) *blk = BLOCK_NONE;
+        if (blk != NULL) *blk = block_config.BLOCK_NONE;
         return 0;
     }
     if (x >= CHUNK_WIDTH  || y >= CHUNK_LENGTH || z >= CHUNK_HEIGHT) { 
-        if (blk != NULL) *blk = BLOCK_NONE;
+        if (blk != NULL) *blk = block_config.BLOCK_NONE;
         return 0;
     }
     // Air block
-    if (chunk->data.blocks[x][y][z] == BLOCK_NONE) {
-        if (blk != NULL) *blk = BLOCK_NONE;
+    if (chunk->data.blocks[x][y][z] == block_config.BLOCK_NONE) {
+        if (blk != NULL) *blk = block_config.BLOCK_NONE;
         return 0;
     }
     if (blk != NULL) *blk = chunk->data.blocks[x][y][z];
     // See-through block TODO: Might want to rename this function or handle it differently.
     // Despite there being a leaf block we mark as no neighbor because leaves are see-through.
-    if (chunk->data.blocks[x][y][z] == BLOCK_LEAF) {
+    if (chunk->data.blocks[x][y][z] == block_config.BLOCK_LEAF) {
         return 0;
     }
     return 1;
@@ -363,30 +363,30 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
  * Basic Mountain chunk generation
  *
  */
-enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     } 
     else if (h <= max_z - 5.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         // float erosion = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         // float erosion_threshold = 0.4;
         // if (erosion <= erosion_threshold) {
-        //     return BLOCK_NONE;
+        //     return block_config.BLOCK_NONE;
         // }
-        return BLOCK_SNOW;
+        return block_config.BLOCK_SNOW;
     }
 }
 
@@ -394,35 +394,35 @@ enum BLOCK_ID _chunk_mountains_gen(struct chunk* chunk, float x, float y, float 
  * Basic Snow chunk generation
  *
  */
-enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     } 
     else if (h <= max_z - 3.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         // float erosion = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         // float erosion_threshold = 0.4;
         // if (erosion <= erosion_threshold) {
-        //     return BLOCK_NONE;
+        //     return block_config.BLOCK_NONE;
         // }
         float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         if (p <= 0.2) {
-            return BLOCK_GRASS;
+            return block_config.BLOCK_GRASS;
         } 
         else {
-            return BLOCK_SNOW;
+            return block_config.BLOCK_SNOW;
         }
     }
 }
@@ -431,25 +431,25 @@ enum BLOCK_ID _chunk_snow_gen(struct chunk* chunk, float x, float y, float h, fl
  * Basic ocean chunk generation
  *
  */
-enum BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     } else {
         float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 16);
         if (p <= 0.3) {
-            return BLOCK_SAND;
+            return block_config.BLOCK_SAND;
         } else {
-            return BLOCK_STONE;
+            return block_config.BLOCK_STONE;
         }
     }
 }
@@ -457,29 +457,29 @@ enum BLOCK_ID _chunk_ocean_gen(struct chunk* chunk, float x, float y, float h, f
  * Basic beach chunk generation
  *
  */
-enum BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     } 
     else if (h <= max_z - 3.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         if (p <= 0.9) {
-            return BLOCK_SAND;
+            return block_config.BLOCK_SAND;
         } else {
-            return BLOCK_STONE;
+            return block_config.BLOCK_STONE;
         }
     }
 }
@@ -487,63 +487,63 @@ enum BLOCK_ID _chunk_beach_gen(struct chunk* chunk, float x, float y, float h, f
  * Basic Desert chunk generation
  *
  */
-enum BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_desert_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     } 
     else if (h <= max_z - 5.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         // float erosion = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         // float erosion_threshold = 0.4;
         // if (erosion <= erosion_threshold) {
-        //     return BLOCK_NONE;
+        //     return block_config.BLOCK_NONE;
         // }
-        return BLOCK_SAND;
+        return block_config.BLOCK_SAND;
     }
 }/**
  * Basic Desert chunk generation
  *
  */
-enum BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_ROCK;
+        return block_config.BLOCK_ROCK;
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else if (h <= max_z - 3.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         // float erosion = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         // float erosion_threshold = 0.4;
         // if (erosion <= erosion_threshold) {
-        //     return BLOCK_NONE;
+        //     return block_config.BLOCK_NONE;
         // }
         float p = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 64);
         if (p <= 0.6) {
-            return BLOCK_GRASS;
+            return block_config.BLOCK_GRASS;
         } else {
-            return BLOCK_SNOW;
+            return block_config.BLOCK_SNOW;
         }
     }
 }
@@ -551,59 +551,60 @@ enum BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, floa
  * Basic Plains chunk generation
  *
  */
-enum BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
+BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float max_z) {
     float z_val = noise_caves(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h);
     if (h <= UNDERGROUND_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
         return chunk_ore_gen(h);
     }
     else if (h <= CAVERN_LAYER) {
         if (h != 0 && z_val <= CAVE_THRESHOLD && h <= CAVE_GEN_LAYER) {
-            return BLOCK_NONE;
+            return block_config.BLOCK_NONE;
         }
         return chunk_ore_gen(h);
     }
     else if (h <= max_z - 3.0f) {
-        return BLOCK_STONE;
+        return block_config.BLOCK_STONE;
     }
     else {
         // float erosion = noise_erosion(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h, 256);
         // if (x == 0.0f && y == 0.0f && chunk->data.coord[0] == 0 && chunk->data.coord[1] == 0) fprintf(stderr, "ero: %f, z: %f\n", erosion, h);
         // float erosion_threshold = 0.3;
         // if (erosion >= erosion_threshold) {
-        //     return BLOCK_NONE;
+        //     return block_config.BLOCK_NONE;
         // }
-        return BLOCK_GRASS;
+        return block_config.BLOCK_GRASS;
     }
 }
 
-void chunk_block_face_vertex_set(float* face, enum block_face face_side, enum BLOCK_ID block) {
+void chunk_block_face_vertex_set(float* face, enum block_face face_side, BLOCK_ID block) {
     int x_start = 6;
     int y_start = 7;
     // To next vertex in face (face has 4 vertex and each is 8 floats)
     int step = 8;
-    face[x_start] = block_metadata[block].texture_data[face_side].top_right[0];
-    face[y_start] = block_metadata[block].texture_data[face_side].top_right[1];
+    struct block_config_data bcd = block_config.data[block];
+    face[x_start] = bcd.texture_coord[face_side].top_right[0];
+    face[y_start] = bcd.texture_coord[face_side].top_right[1];
 
     x_start += step;
     y_start += step;
 
-    face[x_start] = block_metadata[block].texture_data[face_side].top_left[0];
-    face[y_start] = block_metadata[block].texture_data[face_side].top_left[1];
+    face[x_start] = bcd.texture_coord[face_side].top_left[0];
+    face[y_start] = bcd.texture_coord[face_side].top_left[1];
 
     x_start += step;
     y_start += step;
 
-    face[x_start] = block_metadata[block].texture_data[face_side].bottom_left[0];
-    face[y_start] = block_metadata[block].texture_data[face_side].bottom_left[1];
+    face[x_start] = bcd.texture_coord[face_side].bottom_left[0];
+    face[y_start] = bcd.texture_coord[face_side].bottom_left[1];
 
     x_start += step;
     y_start += step;
 
-    face[x_start] = block_metadata[block].texture_data[face_side].bottom_right[0];
-    face[y_start] = block_metadata[block].texture_data[face_side].bottom_right[1];
+    face[x_start] = bcd.texture_coord[face_side].bottom_right[0];
+    face[y_start] = bcd.texture_coord[face_side].bottom_right[1];
 }
 
 
@@ -755,9 +756,10 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
     for (int x = 0; x < CHUNK_WIDTH; x++) {
         for (int y = 0; y < CHUNK_LENGTH; y++) {
             for (int z = 0; z < CHUNK_HEIGHT; z++) {
-                enum BLOCK_ID blk = chunk->data.blocks[x][y][z];
+                BLOCK_ID blk = chunk->data.blocks[x][y][z];
                 // If not air block
-                if (blk != BLOCK_NONE && block_metadata[blk].opaque) {
+                struct block_config_data bcd = block_config.data[blk];
+                if (blk != block_config.BLOCK_NONE && bcd.opaque) {
                     blk_c += 1;
                     // Position of block in OpenGL coords
                     // NOTE: OpenGL FLIP
@@ -769,9 +771,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                     vec3 top = { x, y, z + 1 };
                     vec3 bottom = { x, y, z - 1 };
 
-                    enum BLOCK_ID neighbor = BLOCK_NONE;
+                    BLOCK_ID neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, front, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(front_face, BLOCK_FRONT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(front_face,
                                     sizeof(front_face), pos));
@@ -782,9 +784,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[0] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, back, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(back_face, BLOCK_BACK, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(back_face,
                                     sizeof(back_face), pos));
@@ -795,9 +797,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[1] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, right, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(right_face, BLOCK_RIGHT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(right_face,
                                     sizeof(right_face), pos));
@@ -808,9 +810,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[2] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, left, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(left_face, BLOCK_LEFT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(left_face,
                                     sizeof(left_face), pos));
@@ -821,9 +823,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[3] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, top, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(top_face, BLOCK_TOP, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(top_face,
                                     sizeof(top_face), pos));
@@ -834,9 +836,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[4] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, bottom, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(bottom_face, BLOCK_BOTTOM, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(bottom_face,
                                     sizeof(bottom_face), pos));
@@ -854,9 +856,10 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
     for (int x = 0; x < CHUNK_WIDTH; x++) {
         for (int y = 0; y < CHUNK_LENGTH; y++) {
             for (int z = 0; z < CHUNK_HEIGHT; z++) {
-                enum BLOCK_ID blk = chunk->data.blocks[x][y][z];
+                BLOCK_ID blk = chunk->data.blocks[x][y][z];
+                struct block_config_data bcd = block_config.data[blk];
                 // If not air block
-                if (blk != BLOCK_NONE && !block_metadata[blk].opaque) {
+                if (blk != block_config.BLOCK_NONE && !bcd.opaque) {
                     blk_c += 1;
                     // Position of block in OpenGL coords
                     // NOTE: OpenGL FLIP
@@ -868,9 +871,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                     vec3 top = { x, y, z + 1 };
                     vec3 bottom = { x, y, z - 1 };
 
-                    enum BLOCK_ID neighbor = BLOCK_NONE;
+                    BLOCK_ID neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, front, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(front_face, BLOCK_FRONT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(front_face,
                                     sizeof(front_face), pos));
@@ -881,9 +884,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[0] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, back, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(back_face, BLOCK_BACK, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(back_face,
                                     sizeof(back_face), pos));
@@ -894,9 +897,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[1] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, right, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(right_face, BLOCK_RIGHT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(right_face,
                                     sizeof(right_face), pos));
@@ -907,9 +910,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[2] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, left, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(left_face, BLOCK_LEFT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(left_face,
                                     sizeof(left_face), pos));
@@ -920,9 +923,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[3] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, top, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(top_face, BLOCK_TOP, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(top_face,
                                     sizeof(top_face), pos));
@@ -933,9 +936,9 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
                         v_count[4] += 1;
                     }
 
-                    neighbor = BLOCK_NONE;
+                    neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, bottom, &neighbor) == 0 ||
-                            (block_metadata[blk].opaque && neighbor != BLOCK_NONE && !block_metadata[neighbor].opaque)) {
+                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(bottom_face, BLOCK_BOTTOM, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(bottom_face,
                                     sizeof(bottom_face), pos));
@@ -1030,7 +1033,7 @@ void chunk_unload(struct chunk* chunk) {
 // Regenerate chunk data
 void chunk_update(struct chunk *chunk) {
 }
-int chunk_block_get(struct chunk* chunk, vec3 pos, enum BLOCK_ID* block) {
+int chunk_block_get(struct chunk* chunk, vec3 pos, BLOCK_ID* block) {
     int x = pos[0];
     int y = pos[1];
     int z = pos[2];
@@ -1040,7 +1043,7 @@ int chunk_block_get(struct chunk* chunk, vec3 pos, enum BLOCK_ID* block) {
     if (x >= CHUNK_WIDTH || y >= CHUNK_LENGTH || z >= CHUNK_HEIGHT) {
         return 1;
     }
-    if (chunk->data.blocks[x][y][z] != BLOCK_NONE) {
+    if (chunk->data.blocks[x][y][z] != block_config.BLOCK_NONE) {
         if (block != NULL) {
             *block = chunk->data.blocks[x][y][z];
         }
@@ -1049,7 +1052,7 @@ int chunk_block_get(struct chunk* chunk, vec3 pos, enum BLOCK_ID* block) {
     return 1;
 }
 
-int chunk_block_place(struct chunk* chunk, vec3 pos, enum BLOCK_ID block_id) {
+int chunk_block_place(struct chunk* chunk, vec3 pos, BLOCK_ID block_id) {
     int x = pos[0];
     int y = pos[1];
     int z = pos[2];
@@ -1059,14 +1062,15 @@ int chunk_block_place(struct chunk* chunk, vec3 pos, enum BLOCK_ID block_id) {
     if (x >= CHUNK_WIDTH || y >= CHUNK_LENGTH || z >= CHUNK_HEIGHT) {
         return 1;
     }
-    if (chunk->data.blocks[x][y][z] == BLOCK_NONE) {
+    if (chunk->data.blocks[x][y][z] == block_config.BLOCK_NONE) {
         chunk->data.blocks[x][y][z] = block_id;
         // Set dirty flag, we will unload/reload in engine loop
         chunk->data.dirty = 1;
         return 0;
     }
     // Not a solid block
-    if (chunk->data.blocks[x][y][z] != BLOCK_NONE && !block_metadata[chunk->data.blocks[x][y][z]].solid) {
+    struct block_config_data bcd = block_config.data[chunk->data.blocks[x][y][z]];
+    if (chunk->data.blocks[x][y][z] != block_config.BLOCK_NONE && !bcd.solid) {
         chunk->data.blocks[x][y][z] = block_id;
         chunk->data.dirty = 1;
         return 0;
@@ -1085,8 +1089,8 @@ int chunk_block_delete(struct chunk* chunk, vec3 pos) {
     if (x >= CHUNK_WIDTH || y >= CHUNK_LENGTH || z >= CHUNK_HEIGHT) {
         return 1;
     }
-    if (chunk->data.blocks[x][y][z] != BLOCK_NONE) {
-        chunk->data.blocks[x][y][z] = BLOCK_NONE;
+    if (chunk->data.blocks[x][y][z] != block_config.BLOCK_NONE) {
+        chunk->data.blocks[x][y][z] = block_config.BLOCK_NONE;
         // Set dirty flag, we will unload/reload in engine loop
         chunk->data.dirty = 1;
         return 0;
