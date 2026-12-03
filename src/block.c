@@ -92,6 +92,7 @@ int block_load_config(char* path, char* models_path, struct block_config* bc) {
         cJSON* path = cJSON_GetObjectItem(block_config, "path");
         cJSON* solid = cJSON_GetObjectItem(block_config, "solid");
         cJSON* opaque = cJSON_GetObjectItem(block_config, "opaque");
+        cJSON* interactable = cJSON_GetObjectItem(block_config, "interactable");
 
         //NOTE: we are pointing to malloc'd memory in this function,
         //which is never cleared so this should be fine but it feels like
@@ -101,6 +102,7 @@ int block_load_config(char* path, char* models_path, struct block_config* bc) {
         if (cJSON_IsString(path)) blocks_config[i].path = path->valuestring;
         if (cJSON_IsBool(solid)) blocks_config[i].solid = solid->valueint;
         if (cJSON_IsBool(opaque)) blocks_config[i].opaque = opaque->valueint;
+        if (cJSON_IsBool(interactable)) blocks_config[i].interactable = interactable->valueint;
 
         cJSON* config = cJSON_GetObjectItem(block_config, "data");
         cJSON* model = cJSON_GetObjectItem(config, "model");

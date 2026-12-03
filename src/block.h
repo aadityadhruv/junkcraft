@@ -39,6 +39,7 @@ struct block_config_data {
     char* name;
     char* path;
     int solid;
+    int interactable;
     int opaque;
     struct block_face_texture texture_coord[BLOCK_FACE_COUNT];
     struct block_model* model;

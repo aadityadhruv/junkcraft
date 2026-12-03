@@ -446,7 +446,7 @@ void player_draw(struct player* player, struct world* world, struct shader* shad
         // is_block == 0 if there is block
         BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_config.data[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].interactable) {
             found = 1;
             break;
         }
@@ -758,7 +758,7 @@ int player_block_delete(struct player_data* player, struct world* world) {
         // is_block == 0 if there is block
         BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_config.data[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].interactable) {
             found = 1;
             break;
         }
@@ -806,7 +806,7 @@ int player_block_place(struct player_data* player, struct world* world, BLOCK_ID
         // is_block == 0 if there is block
         BLOCK_ID blk = block_config.BLOCK_NONE;
         int is_block = world_chunk_block_get(world, ray_position, &blk);
-        if (is_block == 0 && block_config.data[blk].solid) {
+        if (is_block == 0 && block_config.data[blk].interactable) {
             found = 1;
             break;
         }

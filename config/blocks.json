@@ -8,7 +8,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_stone",
@@ -18,7 +19,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_rock",
@@ -28,7 +30,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_sand",
@@ -38,7 +41,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_snow",
@@ -48,7 +52,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_wood",
@@ -58,7 +63,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_leaf",
@@ -68,7 +74,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_aluminium_ore",
@@ -78,7 +85,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_coal_ore",
@@ -88,7 +96,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_iron_ore",
@@ -98,7 +107,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_copper_ore",
@@ -108,7 +118,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_gold_ore",
@@ -118,7 +129,8 @@
             "opaque": true,
             "data": {
                 "model": "block"
-            }
+            },
+            "interactable": true
         },
         {
             "id": "block_diamond_ore",
@@ -126,6 +138,7 @@
             "path": "textures/013_diamond_ore.png",
             "solid": true,
             "opaque": true,
+            "interactable": true,
             "data": {
                 "model": "block"
             }
@@ -136,6 +149,7 @@
             "path": "textures/014_graphite.png",
             "solid": true,
             "opaque": true,
+            "interactable": true,
             "data": {
                 "model": "block"
             }
@@ -145,6 +159,7 @@
             "name": "Water Block",
             "path": "textures/015_water.png",
             "solid": false,
+            "interactable": false,
             "opaque": false,
             "data": {
                 "model": "block"
@@ -154,7 +169,8 @@
             "id": "tall_grass",
             "name": "Tall Grass",
             "path": "textures/tall_grass.png",
-            "solid": true,
+            "solid": false,
+            "interactable": true,
             "opaque": true,
             "data": {
                 "model": "grass"

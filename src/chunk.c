@@ -589,8 +589,8 @@ BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float
         return block_config.BLOCK_STONE;
     }
     else if (h == max_z) {
-        float grass_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 1024);
-        if (grass_noise >= 0.5) {
+        float grass_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 2048);
+        if (grass_noise >= 0.7) {
             return block_config.BLOCK_TALL_GRASS;
         } else {
             return block_config.BLOCK_NONE;
