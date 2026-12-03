@@ -580,11 +580,38 @@ BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float
 }
 
 void chunk_block_face_vertex_set(float* face, enum block_face face_side, BLOCK_ID block) {
+    struct block_config_data bcd = block_config.data[block];
+    struct block_model_face face_model = bcd.model->face_model[face_side];
+    // Vertex data - copy from loaded model
+    int f_start = 0;
+    int f_step = 8;
+    memcpy(face + f_start, face_model.top_right, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.top_left, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.bottom_left, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.bottom_right, sizeof(vec3));
+    f_start += f_step;
+
+    // Normal data
+    f_start = 3;
+    memcpy(face + f_start, face_model.normal, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.normal, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.normal, sizeof(vec3));
+    f_start += f_step;
+    memcpy(face + f_start, face_model.normal, sizeof(vec3));
+    f_start += f_step;
+    
+
+    // Texture data
     int x_start = 6;
     int y_start = 7;
     // To next vertex in face (face has 4 vertex and each is 8 floats)
     int step = 8;
-    struct block_config_data bcd = block_config.data[block];
+    
     face[x_start] = bcd.texture_coord[face_side].top_right[0];
     face[y_start] = bcd.texture_coord[face_side].top_right[1];
 

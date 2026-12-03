@@ -1,15 +1,63 @@
+#include "cglm/io.h"
 #include "glad/glad.h"
 #include "cglm/cglm.h"
+#include <assert.h>
 #include <cjson/cJSON.h>
 #include <junk/map.h>
 #include <string.h>
 #include "block.h"
 
 struct block_config block_config;
-void block_get_texture_coords(cJSON* block_texture, char* face, vec3 bl, vec3 tr);
-void block_metadata_init() {
+struct junk_map model_map;
+void block_model_get_face(cJSON* face_coords, char* face, struct block_model_face* ret_face);
+int block_load_models(char* path) {
+    // Load Models 
+    fprintf(stderr, "Loading model %s\n", path);
+    FILE* file = fopen(path, "r");
+    fseek(file, 0, SEEK_END);
+    long file_size = ftell(file);
+    rewind(file);
+    char* buf = malloc(file_size + 1);
+    memset(buf, 0, file_size + 1);
+    fread(buf, file_size, 1, file);
+
+    fprintf(stderr, "Parsing config %s\n", path);
+    cJSON *json = cJSON_Parse(buf);
+    if (json == NULL) {
+        fprintf(stderr, "Could not parse models file!\n");
+        return -1;
+    }
+
+    cJSON* models = cJSON_GetObjectItem(json, "models");
+    cJSON* model;
+
+    junk_map_init(&model_map);
+    cJSON_ArrayForEach(model, models) {
+        cJSON* key = cJSON_GetObjectItem(model, "name");
+        if (!cJSON_IsString(key)) {
+            fprintf(stderr, "Bad key in models file!\n");
+            return -1;
+        }
+        struct block_model* m = calloc(1, sizeof(struct block_model));
+        char* faces[BLOCK_FACE_COUNT] = {
+            "front",
+            "back",
+            "right",
+            "left",
+            "top",
+            "bottom"
+        };
+        for (size_t i = 0; i < BLOCK_FACE_COUNT; i++) {
+            block_model_get_face(model, faces[i], &m->face_model[i]);
+        }
+        junk_map_insert(&model_map, key->valuestring, m);
+    }
+    return 0;
 }
-int block_load_config(char* path, struct block_config* bc) {
+
+
+int block_load_config(char* path, char* models_path, struct block_config* bc) {
+    // Load config
     fprintf(stderr, "Loading config %s\n", path);
     FILE* file = fopen(path, "r");
     fseek(file, 0, SEEK_END);
@@ -25,6 +73,9 @@ int block_load_config(char* path, struct block_config* bc) {
         fprintf(stderr, "Could not parse block config file!\n");
         return -1;
     }
+
+    // Load models file
+    block_load_models(models_path);
 
     cJSON* blocks = cJSON_GetObjectItem(json, "blocks");
     // First get number of blocks defined
@@ -52,20 +103,22 @@ int block_load_config(char* path, struct block_config* bc) {
         if (cJSON_IsBool(opaque)) blocks_config[i].opaque = opaque->valueint;
 
         cJSON* config = cJSON_GetObjectItem(block_config, "data");
-        cJSON* texture_data = cJSON_GetObjectItem(config, "texture");
-
-        block_get_texture_coords(texture_data, "front", blocks_config[i].texture_position.front[0], blocks_config[i].texture_position.front[1]);
-        block_get_texture_coords(texture_data, "back", blocks_config[i].texture_position.back[0], blocks_config[i].texture_position.back[1]);
-        block_get_texture_coords(texture_data, "left", blocks_config[i].texture_position.left[0], blocks_config[i].texture_position.left[1]);
-        block_get_texture_coords(texture_data, "right", blocks_config[i].texture_position.right[0], blocks_config[i].texture_position.right[1]);
-        block_get_texture_coords(texture_data, "top", blocks_config[i].texture_position.top[0], blocks_config[i].texture_position.top[1]);
-        block_get_texture_coords(texture_data, "bottom", blocks_config[i].texture_position.bottom[0], blocks_config[i].texture_position.bottom[1]);
+        cJSON* model = cJSON_GetObjectItem(config, "model");
+        if (cJSON_IsString(model)) {
+            struct block_model* m = junk_map_get(&model_map, model->valuestring);
+            if (m == NULL) {
+            fprintf(stderr, "Failed to load models - no model for name %s!\n", model->valuestring);
+            return -1;
+            }
+            blocks_config[i].model = m;
+        } else {
+            fprintf(stderr, "Failed to load models - bad model name!\n");
+            return -1;
+        }
 
         fprintf(stderr, "Parsed config block: %s\n", blocks_config[i].id);
         fprintf(stderr, "Block Info: %s %s %d %d\n", blocks_config[i].name, blocks_config[i].path, blocks_config[i].solid, blocks_config[i].opaque);
         fprintf(stderr, "Coord Info\n");
-        glm_vec3_print(blocks_config[i].texture_position.front[0], stderr);
-        glm_vec3_print(blocks_config[i].texture_position.front[1], stderr);
         i+= 1;
     }
     // After fetching all the config in memory, we can calculate the texture atlas coordinates
@@ -119,22 +172,53 @@ int block_load_config(char* path, struct block_config* bc) {
     return 0;
 }
 
-void block_get_texture_coords(cJSON* block_texture, char* face, vec3 bl, vec3 tr) {
-    cJSON* face_tex = cJSON_GetObjectItem(block_texture, face);
+void block_model_get_face(cJSON* face_coords, char* face, struct block_model_face* ret_face) {
+    cJSON* face_tex = cJSON_GetObjectItem(face_coords, face);
     cJSON* coord = cJSON_GetObjectItem(face_tex, "coord");
     if (cJSON_IsArray(coord)) {
-        cJSON* bottom_left = cJSON_GetArrayItem(coord, 0);
-        cJSON* top_right = cJSON_GetArrayItem(coord, 1);
+        // Worth noting these locations only make sense 
+        // for the front face, because the orientation thus ordering changes
+        // for other faces
+        cJSON* top_right = cJSON_GetArrayItem(coord, 0);
+        cJSON* top_left = cJSON_GetArrayItem(coord, 1);
+        cJSON* bottom_left = cJSON_GetArrayItem(coord, 2);
+        cJSON* bottom_right = cJSON_GetArrayItem(coord, 3);
+        cJSON* normal = cJSON_GetObjectItem(face_tex, "normal");
         cJSON* c;
         int idx = 0;
-        cJSON_ArrayForEach(c, bottom_left) {
-            bl[idx] = c->valuedouble;
+        assert(cJSON_GetArraySize(top_right) == 3);
+        cJSON_ArrayForEach(c, top_right) {
+            ret_face->top_right[idx] = c->valuedouble;
             idx += 1;
         }
         idx = 0;
-        cJSON_ArrayForEach(c, top_right) {
-            tr[idx] = c->valuedouble;
+
+        assert(cJSON_GetArraySize(top_left) == 3);
+        cJSON_ArrayForEach(c, top_left) {
+            ret_face->top_left[idx] = c->valuedouble;
             idx += 1;
         }
+        idx = 0;
+
+        assert(cJSON_GetArraySize(bottom_left) == 3);
+        cJSON_ArrayForEach(c, bottom_left) {
+            ret_face->bottom_left[idx] = c->valuedouble;
+            idx += 1;
+        }
+        idx = 0;
+
+        assert(cJSON_GetArraySize(bottom_right) == 3);
+        cJSON_ArrayForEach(c, bottom_right) {
+            ret_face->bottom_right[idx] = c->valuedouble;
+            idx += 1;
+        }
+        idx = 0;
+
+        assert(cJSON_GetArraySize(normal) == 3);
+        cJSON_ArrayForEach(c, normal) {
+            ret_face->normal[idx] = c->valuedouble;
+            idx += 1;
+        }
+        idx = 0;
     }
 }

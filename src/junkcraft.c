@@ -8,7 +8,10 @@ extern struct block_config block_config;
 
 int main(int argc, char** argv) {
     // Start local server
-    block_load_config("config/blocks.json", &block_config);
+    if (block_load_config("config/blocks.json", "config/models.json", &block_config) != 0) {
+        fprintf(stderr, "Failed to load block config!\n");
+        return -1;
+    };
     if (argc == 1) {
         struct server server;
         char* local_ip = "127.0.0.1";
