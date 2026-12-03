@@ -360,7 +360,7 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
     if (
             chunk->data.blocks[x][y][z] == block_config.BLOCK_LEAF ||
             chunk->data.blocks[x][y][z] == block_config.BLOCK_TALL_GRASS ||
-            chunk->data.blocks[x][y][z] == block_config.BLOCK_FLOWER
+            chunk->data.blocks[x][y][z] == block_config.BLOCK_POPPY
 
             ) {
         return 0;
@@ -591,6 +591,10 @@ BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float
     else if (h == max_z) {
         float grass_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 2048);
         if (grass_noise >= 0.7) {
+            float flower_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 4096);
+            if (flower_noise >= 0.8) {
+                return block_config.BLOCK_POPPY;
+            }
             return block_config.BLOCK_TALL_GRASS;
         } else {
             return block_config.BLOCK_NONE;

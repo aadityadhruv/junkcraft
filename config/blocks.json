@@ -175,6 +175,17 @@
             "data": {
                 "model": "grass"
             }
+        },
+        {
+            "id": "poppy",
+            "name": "Poppy",
+            "path": "textures/poppy.png",
+            "solid": false,
+            "interactable": true,
+            "opaque": true,
+            "data": {
+                "model": "grass"
+            }
         }
     ]
 }
