@@ -70,8 +70,12 @@ void chunk_tree_gen(int x, int y, struct world* world, struct chunk* chunk) {
                         z+=1;
                 }
                 // Terminate early, we don't want to create trees on non-grass blocks
-                if (chunk->data.blocks[x][y][z - 1] != block_config.BLOCK_GRASS) {
+                if (chunk->data.blocks[x][y][z - 1] != block_config.BLOCK_GRASS && chunk->data.blocks[x][y][z - 1] != block_config.BLOCK_TALL_GRASS) {
                     return;
+                }
+                // If we are on tall grass, overwrite it
+                if (chunk->data.blocks[x][y][z - 1] == block_config.BLOCK_TALL_GRASS) {
+                    z -= 1;
                 }
                 int max_height = MIN(CHUNK_HEIGHT, z + 4);
                 for (int h = z; h < max_height; h++) {
@@ -135,7 +139,7 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
     }
     else if (z_val > high_plains_min) {
             b = JUNK_BIOME_HIGH_PLAINS;
-            for (int h = 0; h < z; h++) {
+            for (int h = 0; h <= z; h++) {
                 BLOCK_ID blk = _chunk_high_plains_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
@@ -154,7 +158,7 @@ enum biome chunk_block_gen(int x, int y, float z_val, struct chunk* chunk) {
         }
         else {
             b = JUNK_BIOME_PLAINS;
-            for (int h = 0; h < z; h++) {
+            for (int h = 0; h <= z; h++) {
                 BLOCK_ID blk = _chunk_plains_gen(chunk, x, y, h, z);
                 chunk->data.blocks[x][y][h] = blk;
             }
@@ -353,7 +357,12 @@ int _chunk_check_neighbor_block(struct world* world, struct chunk* chunk, vec3 c
     if (blk != NULL) *blk = chunk->data.blocks[x][y][z];
     // See-through block TODO: Might want to rename this function or handle it differently.
     // Despite there being a leaf block we mark as no neighbor because leaves are see-through.
-    if (chunk->data.blocks[x][y][z] == block_config.BLOCK_LEAF) {
+    if (
+            chunk->data.blocks[x][y][z] == block_config.BLOCK_LEAF ||
+            chunk->data.blocks[x][y][z] == block_config.BLOCK_TALL_GRASS ||
+            chunk->data.blocks[x][y][z] == block_config.BLOCK_FLOWER
+
+            ) {
         return 0;
     }
     return 1;
@@ -533,6 +542,16 @@ BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, 
     else if (h <= max_z - 3.0f) {
         return block_config.BLOCK_STONE;
     }
+    else if (h == max_z) {
+        float grass_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 256);
+        if (grass_noise >= 0.8) {
+            return block_config.BLOCK_TALL_GRASS;
+        }
+        else {
+            return block_config.BLOCK_NONE;
+        }
+
+    }
     else {
         // float erosion = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 128);
         // float erosion_threshold = 0.4;
@@ -546,6 +565,7 @@ BLOCK_ID _chunk_high_plains_gen(struct chunk* chunk, float x, float y, float h, 
             return block_config.BLOCK_SNOW;
         }
     }
+    return block_config.BLOCK_GRASS;
 }
 /**
  * Basic Plains chunk generation
@@ -568,15 +588,15 @@ BLOCK_ID _chunk_plains_gen(struct chunk* chunk, float x, float y, float h, float
     else if (h <= max_z - 3.0f) {
         return block_config.BLOCK_STONE;
     }
-    else {
-        // float erosion = noise_erosion(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, h, 256);
-        // if (x == 0.0f && y == 0.0f && chunk->data.coord[0] == 0 && chunk->data.coord[1] == 0) fprintf(stderr, "ero: %f, z: %f\n", erosion, h);
-        // float erosion_threshold = 0.3;
-        // if (erosion >= erosion_threshold) {
-        //     return block_config.BLOCK_NONE;
-        // }
-        return block_config.BLOCK_GRASS;
+    else if (h == max_z) {
+        float grass_noise = noise_variety(x + chunk->data.coord[0]*CHUNK_WIDTH, y + chunk->data.coord[1]*CHUNK_LENGTH, 1024);
+        if (grass_noise >= 0.5) {
+            return block_config.BLOCK_TALL_GRASS;
+        } else {
+            return block_config.BLOCK_NONE;
+        }
     }
+    return block_config.BLOCK_GRASS;
 }
 
 void chunk_block_face_vertex_set(float* face, enum block_face face_side, BLOCK_ID block) {

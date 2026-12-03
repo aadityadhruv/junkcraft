@@ -149,6 +149,16 @@
             "data": {
                 "model": "block"
             }
+        },
+        {
+            "id": "tall_grass",
+            "name": "Tall Grass",
+            "path": "textures/tall_grass.png",
+            "solid": true,
+            "opaque": true,
+            "data": {
+                "model": "grass"
+            }
         }
     ]
 }

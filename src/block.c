@@ -165,7 +165,7 @@ int block_load_config(char* path, char* models_path, struct block_config* bc) {
     bc->BLOCK_DIAMOND_ORE = (BLOCK_ID)junk_map_get(&tmp, "block_diamond_ore");
     bc->BLOCK_GRAPHITE = (BLOCK_ID)junk_map_get(&tmp, "block_graphite");
     bc->BLOCK_WATER = (BLOCK_ID)junk_map_get(&tmp, "block_water");
-    bc->BLOCK_TALL_GRASS = (BLOCK_ID)junk_map_get(&tmp, "block_tall_grass");
+    bc->BLOCK_TALL_GRASS = (BLOCK_ID)junk_map_get(&tmp, "tall_grass");
     bc->BLOCK_FLOWER = (BLOCK_ID)junk_map_get(&tmp, "block_flower");
 
     junk_map_destroy(&tmp);
