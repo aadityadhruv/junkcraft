@@ -5,7 +5,7 @@
 #include <stdint.h>
 #define WORLD_LENGTH 128
 #define WORLD_WIDTH 128
-#define CHUNK_THREADS 16
+#define CHUNK_THREADS 4
 
 struct world {
     struct chunk* chunks[WORLD_WIDTH][WORLD_LENGTH];
