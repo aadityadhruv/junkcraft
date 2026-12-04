@@ -924,7 +924,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     BLOCK_ID neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, front, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(front_face, BLOCK_FRONT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(front_face,
                                     sizeof(front_face), pos));
@@ -937,7 +937,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, back, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(back_face, BLOCK_BACK, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(back_face,
                                     sizeof(back_face), pos));
@@ -950,7 +950,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, right, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(right_face, BLOCK_RIGHT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(right_face,
                                     sizeof(right_face), pos));
@@ -963,7 +963,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, left, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(left_face, BLOCK_LEFT, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(left_face,
                                     sizeof(left_face), pos));
@@ -976,7 +976,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, top, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(top_face, BLOCK_TOP, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(top_face,
                                     sizeof(top_face), pos));
@@ -989,7 +989,7 @@ void chunk_load(struct world* world, struct chunk *chunk, int coord[2]) {
 
                     neighbor = block_config.BLOCK_NONE;
                     if (_chunk_check_neighbor_block(world, chunk, bottom, &neighbor) == 0 ||
-                            (bcd.opaque && neighbor != block_config.BLOCK_NONE && !block_config.data[neighbor].opaque)) {
+                            (neighbor != block_config.BLOCK_NONE && block_config.data[neighbor].opaque)) {
                         chunk_block_face_vertex_set(bottom_face, BLOCK_BOTTOM, blk);
                         JUNK_VECTOR_INSERT(&vertices, _chunk_face_add(bottom_face,
                                     sizeof(bottom_face), pos));
