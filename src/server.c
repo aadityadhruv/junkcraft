@@ -116,7 +116,7 @@ int server_start(struct server *server) {
                 };
                 ssp_send(&init_pkt, client_sock);
                 fprintf(stderr, "Registering ID %ld\n", init_pkt.client_uuid);
-                vec3 pos = { 1.0f, 260.0f, -1.0f };
+                vec3 pos = { 1.0f, 150.0f, -1.0f };
                 pthread_mutex_init(&server->clients[i].pkt_lock, 0);
                 player_data_init(pos, &server->clients[i].player);
                 server->clients[i].uuid = init_pkt.client_uuid;
@@ -278,6 +278,10 @@ void* server_client_loop(void* buf) {
                     while (junk_queue_length(&client->input_queue) > 0) {
                         struct ESP* esp = junk_queue_pop(&client->input_queue);
                         input_server_process(&client->player, server->world, esp, dt);
+                        // fprintf(stderr, "%08b\n", esp->mask);
+                        // fprintf(stderr, "SERVER: ");
+                        // glm_vec3_print(client->player.velocity, stderr);
+                        // player_physics(&client->player, server->world, dt);
                         free(esp);
                     }
                     player_physics(&client->player, server->world, dt);

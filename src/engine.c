@@ -89,7 +89,7 @@ int engine_init(struct engine *engine, char* ip, char* port) {
 
 
     // Setup player
-    vec3 pos = { 1.0f, 200.0f, -1.0f };
+    vec3 pos = { 1.0f, 150.0f, -1.0f };
     player_data_init(pos, &engine->player.data);
     memcpy(&engine->player.target, &engine->player.data, sizeof(engine->player.target));
     junk_vector_init(&engine->player.stream);
@@ -144,10 +144,6 @@ void engine_client_update_player(struct engine* engine, int32_t timestamp) {
     struct player_data* data = &engine->player.data;
     struct player_data* target = &engine->player.target;
     player_data_recv(&tmp, engine->server_socket);
-    // To improve player experience, we lerp between
-    // recv data and curr simulated data, this means
-    // we slowly move "towards" server side truth
-    // 0.01f is to prevent nan error is pos/vel/accel is zero
     data->curr = tmp.curr;
     memcpy(data->items, tmp.items, sizeof(data->items));
     // Re-apply all physics onto the server side player data

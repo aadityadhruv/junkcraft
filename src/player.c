@@ -30,7 +30,7 @@
 // Higher the numbers for both, the snappier the movment feels. If it were 10 vs 20, 
 // it feels slippery like ice (because FRICTION determines how quickly velocity drops) 
 // so higher both, the snappier
-#define FRICTION 200
+#define FRICTION 100
 #define MOVE_SCALE 210
 #define JUMP_SCALE 50000
 #define GRAVITY -30.0f
@@ -326,7 +326,7 @@ void player_physics(struct player_data* player, struct world* world, double dt) 
 
 
     //Floor low accelerations
-    if (glm_vec3_norm(player->accel) < 5.0f) {
+    if (glm_vec3_norm(player->accel) < 0.2f) {
         player->accel[0] = 0;
         player->accel[2] = 0;
     }
@@ -341,6 +341,10 @@ void player_physics(struct player_data* player, struct world* world, double dt) 
     glm_vec3_scale(player->accel, dt, velocity);
     // Add dv/dt (vec3 velocity) caused by the acceleration
     glm_vec3_add(player->velocity, velocity, player->velocity);
+    // fprintf(stderr, "%p: VELOCITY (%f): ", player, dt);
+    // glm_vec3_print(player->velocity, stderr);
+    // fprintf(stderr, "%p: ACCEL (%f): \n", player, dt);
+    // glm_vec3_print(player->accel, stderr);
     // fprintf(stderr, "Accel");
     // glm_vec3_print(player->accel, stderr);
     // fprintf(stderr, "Vel");
